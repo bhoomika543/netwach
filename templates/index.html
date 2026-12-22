@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a33">
+    <title>NetWatch | Network diagnostics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="NetWatch home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NetWatch</span>
+        </a>
+        <span class="project-label">NETWORK DIAGNOSTICS</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">SMART INTERNET HEALTH CHECK</p>
+        <h1 id="page-title">Understand your<br><span>connection.</span></h1>
+        <p class="intro">
+          NetWatch checks the building blocks of your internet connection and
+          turns the results into clear, useful diagnostics.
+        </p>
+      </section>
+
+      <section class="test-card" aria-labelledby="test-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h2 id="test-title">Run a network check</h2>
+          </div>
+          <span class="status-dot" aria-label="Ready"></span>
+        </div>
+
+        <p class="card-copy">
+          Enter the internet speed promised by your plan. We’ll compare it with
+          measured results as the project’s diagnostic features are added.
+        </p>
+
+        {% if error %}
+          <p class="notice notice-error" role="alert">{{ error }}</p>
+        {% elif message %}
+          <p class="notice notice-success" role="status">{{ message }}</p>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('home') }}">
+          <label for="planned-speed">Your planned speed</label>
+          <div class="input-row">
+            <input
+              id="planned-speed"
+              name="planned_speed"
+              type="number"
+              inputmode="decimal"
+              min="{{ min_speed }}"
+              max="{{ max_speed }}"
+              step="any"
+              value="{{ planned_speed }}"
+              placeholder="e.g. 100"
+              required
+            >
+            <span class="unit">Mbps</span>
+          </div>
+          <p class="field-help">Allowed range: {{ min_speed }}–{{ max_speed }} Mbps</p>
+          <button type="submit">
+            Start test <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="learn-card" aria-labelledby="flask-title">
+        <p class="eyebrow">THE WEB, SIMPLY</p>
+        <h2 id="flask-title">What is Flask?</h2>
+        <p>Flask is a lightweight framework for building web applications with Python.</p>
+        <p>A web application receives requests from a browser and sends back responses.</p>
+        <p>In NetWatch, Flask will connect the web page to the network-testing code.</p>
+        <p>It will also provide API routes for starting tests and viewing saved results.</p>
+      </section>
+
+      <footer>
+        <span>NETWATCH · COMPUTER NETWORKS MINI PROJECT</span>
+        <span>Stage 1 · Getting started</span>
+      </footer>
+    </main>
+  </body>
+</html>
