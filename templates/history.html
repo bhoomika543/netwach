@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a33">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <title>Test history | NetWatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script defer src="{{ url_for('static', filename='history.js') }}"></script>
+  </head>
+  <body>
+    <main class="page" id="history-page">
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="NetWatch home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NetWatch</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="{{ url_for('home') }}">New test</a>
+        </nav>
+      </header>
+
+      <section class="hero compact-hero">
+        <p class="eyebrow">YOUR LOCAL TEST RECORDS</p>
+        <h1>See the bigger<br><span>picture.</span></h1>
+        <p class="intro">
+          Compare past measurements to notice patterns that a single speed test
+          can miss. History is stored in this app’s SQLite database.
+        </p>
+      </section>
+
+      <section class="history-toolbar" aria-label="History actions">
+        <p class="field-help" id="history-message" role="status">Loading saved tests…</p>
+        <div class="toolbar-actions">
+          <a class="secondary-button" href="{{ url_for('export_history_api') }}">Export CSV</a>
+          <button class="danger-button" id="clear-history" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <section class="chart-grid" aria-label="Historical network measurements">
+        <article class="chart-card">
+          <h2>Speed over time (UTC)</h2>
+          <div class="chart-wrap"><canvas id="speed-chart" aria-label="Download and upload speed graph"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h2>Latency and packet loss (UTC)</h2>
+          <div class="chart-wrap"><canvas id="latency-chart" aria-label="Latency and packet loss graph"></canvas></div>
+        </article>
+      </section>
+
+      <section class="table-card" aria-labelledby="table-title">
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">LATEST RESULTS</p>
+            <h2 id="table-title">Test history</h2>
+          </div>
+          <span class="field-help">Most recent {{ max_history_rows }} tests</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date and time (UTC)</th>
+                <th scope="col">Download</th>
+                <th scope="col">Upload</th>
+                <th scope="col">Latency</th>
+                <th scope="col">Loss</th>
+                <th scope="col">Main finding</th>
+              </tr>
+            </thead>
+            <tbody id="history-rows">
+              <tr><td colspan="6" class="empty-row">Loading history…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="learn-card" aria-labelledby="visualization-title">
+        <p class="eyebrow">VISUALIZE TO UNDERSTAND</p>
+        <h2 id="visualization-title">Why use graphs?</h2>
+        <p>A table gives exact values, while a graph makes changes over time easier to spot.</p>
+        <p>Speed lines can reveal slow periods, and latency can show rising delay.</p>
+        <p>Packet-loss points highlight unreliable tests that may affect real-time applications.</p>
+        <p>Use repeated measurements and consistent conditions before drawing conclusions.</p>
+      </section>
+
+      <footer>
+        <span>NETWATCH · LOCAL SQLITE HISTORY</span>
+        <span>CSV export includes the saved measurements and findings.</span>
+      </footer>
+    </main>
+  </body>
+</html>

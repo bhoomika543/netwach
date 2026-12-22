@@ -1,8 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 :root {
   color-scheme: dark;
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
   background: #071a33;
   color: #eef5ff;
   font-synthesis: none;
@@ -87,7 +85,7 @@ p {
 
 h1,
 h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
 }
 
 h1 {
@@ -250,6 +248,23 @@ button:focus-visible {
   color: #8fe9d9;
 }
 
+.navigation {
+  display: flex;
+  gap: 20px;
+}
+
+.navigation a,
+.page-actions a {
+  color: #b7c8de;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.navigation a:hover,
+.page-actions a:hover {
+  color: #57d6c1;
+}
+
 .learn-card {
   max-width: 660px;
   margin-top: 18px;
@@ -273,6 +288,364 @@ footer {
   letter-spacing: 0.1em;
 }
 
+.concept-grid,
+.result-grid,
+.chart-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.concept-grid {
+  max-width: 900px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.concept-card,
+.diagnosis-card,
+.chart-card,
+.table-card {
+  border: 1px solid rgb(174 203 237 / 15%);
+  border-radius: 14px;
+  background: rgb(13 37 67 / 88%);
+  padding: 23px;
+}
+
+.concept-card h2,
+.diagnosis-card h2,
+.chart-card h2,
+.table-card h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.concept-card p:not(.eyebrow) {
+  margin: 0 0 7px;
+  color: #a9bad0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.compact-hero {
+  padding-top: 48px;
+}
+
+.progress-label {
+  color: #57d6c1;
+  font-size: 18px;
+}
+
+.progress-track {
+  height: 9px;
+  margin: 22px 0 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #071a33;
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #57d6c1, #70a8ff);
+  transition: width 300ms ease;
+}
+
+.step-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 26px minmax(130px, 1fr) minmax(100px, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 43px;
+  border-bottom: 1px solid rgb(187 211 242 / 8%);
+}
+
+.step-row:last-child {
+  border-bottom: 0;
+}
+
+.step-icon {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 50%;
+  background: #18395d;
+  color: #a9bad0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.step-row[data-state="completed"] .step-icon {
+  background: rgb(87 214 193 / 15%);
+  color: #57d6c1;
+}
+
+.step-row[data-state="running"] .step-icon {
+  background: rgb(112 168 255 / 15%);
+  color: #70a8ff;
+}
+
+.step-row[data-state="failed"] .step-icon {
+  background: rgb(255 122 122 / 15%);
+  color: #ff9a9a;
+}
+
+.step-label {
+  color: #e4ecf7;
+  font-size: 13px;
+}
+
+.step-detail {
+  overflow: hidden;
+  color: #91a8c6;
+  font-size: 12px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-grid {
+  max-width: 900px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+
+.metric-card {
+  display: grid;
+  min-height: 111px;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  column-gap: 8px;
+  border: 1px solid rgb(174 203 237 / 15%);
+  border-radius: 12px;
+  background: #0d2543;
+  padding: 17px;
+}
+
+.metric-card span {
+  grid-column: 1 / -1;
+  color: #91a8c6;
+  font-size: 12px;
+}
+
+.metric-card strong {
+  overflow: hidden;
+  color: #f0f5fc;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: 25px;
+  text-overflow: ellipsis;
+}
+
+.metric-card strong.metric-text {
+  font-size: 16px;
+}
+
+.metric-card small {
+  color: #91a8c6;
+  font-size: 11px;
+}
+
+.diagnosis-card {
+  max-width: 900px;
+  margin-top: 18px;
+}
+
+.diagnosis-list {
+  display: grid;
+  gap: 10px;
+}
+
+.finding {
+  border: 1px solid rgb(174 203 237 / 12%);
+  border-left: 3px solid #70a8ff;
+  border-radius: 8px;
+  background: rgb(7 26 51 / 54%);
+  padding: 14px 16px;
+}
+
+.finding-warning,
+.finding-info {
+  border-left-color: #ffbd69;
+}
+
+.finding-error {
+  border-left-color: #ff7a7a;
+}
+
+.finding-success {
+  border-left-color: #57d6c1;
+}
+
+.finding h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.finding p,
+.muted {
+  margin: 4px 0 0;
+  color: #a9bad0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.page-actions,
+.history-toolbar,
+.toolbar-actions,
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.page-actions {
+  max-width: 900px;
+  margin-top: 18px;
+}
+
+.secondary-button,
+.danger-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #294969;
+  border-radius: 8px;
+  background: #0d2543;
+  color: #dce8f6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 14px;
+  text-decoration: none;
+}
+
+.secondary-button:hover {
+  border-color: #57d6c1;
+  color: #57d6c1;
+}
+
+.danger-button {
+  border-color: rgb(255 122 122 / 35%);
+  color: #ffaaaa;
+}
+
+.danger-button:hover {
+  background: rgb(255 122 122 / 10%);
+}
+
+.danger-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.history-toolbar {
+  max-width: 1040px;
+  margin: 0 0 16px;
+}
+
+.history-toolbar .field-help {
+  margin: 0;
+}
+
+.toolbar-actions {
+  justify-content: flex-end;
+}
+
+.chart-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-card h2 {
+  font-size: 16px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
+
+.fallback-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-axis-label,
+.chart-legend-label {
+  fill: #91a8c6;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-size: 10px;
+}
+
+.chart-legend-label {
+  fill: #c5d3e4;
+  font-size: 11px;
+}
+
+.table-card {
+  margin-top: 16px;
+}
+
+.table-heading {
+  margin-bottom: 16px;
+}
+
+.table-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+.table-heading .field-help {
+  margin: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th,
+td {
+  border-bottom: 1px solid rgb(187 211 242 / 10%);
+  padding: 12px 10px;
+  font-size: 12px;
+}
+
+th {
+  color: #91a8c6;
+  font-weight: 600;
+}
+
+td {
+  color: #d8e4f2;
+}
+
+.empty-row {
+  color: #91a8c6;
+  padding: 28px 10px;
+  text-align: center;
+}
+
 @media (max-width: 560px) {
   .page {
     width: min(100% - 28px, 1040px);
@@ -291,8 +664,40 @@ footer {
   }
 
   .test-card,
-  .learn-card {
+  .learn-card,
+  .concept-card,
+  .diagnosis-card,
+  .chart-card,
+  .table-card {
     padding: 21px;
+  }
+
+  .concept-grid,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step-row {
+    grid-template-columns: 26px minmax(110px, 1fr) minmax(70px, 1fr);
+    gap: 7px;
+  }
+
+  .step-detail {
+    font-size: 11px;
+  }
+
+  .history-toolbar,
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar-actions {
+    justify-content: flex-start;
   }
 
   footer {

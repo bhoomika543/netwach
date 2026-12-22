@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071a33">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <title>Live test | NetWatch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='test.js') }}"></script>
+  </head>
+  <body>
+    <main
+      class="page"
+      id="test-page"
+      data-poll-interval="{{ poll_interval }}"
+      data-test-id="{{ test_id }}"
+    >
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="NetWatch home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NetWatch</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="{{ url_for('history_page') }}">Test history</a>
+        </nav>
+      </header>
+
+      <section class="hero compact-hero">
+        <p class="eyebrow">LIVE NETWORK TEST</p>
+        <h1>Your connection,<br><span>step by step.</span></h1>
+        <p class="intro" id="test-summary" role="status">Connecting to the test status service…</p>
+      </section>
+
+      <section class="test-card" aria-labelledby="progress-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">PROGRESS</p>
+            <h2 id="progress-title">Diagnostic steps</h2>
+          </div>
+          <strong class="progress-label" id="progress-label">0%</strong>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Network test progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress-track"
+        >
+          <span id="progress-fill"></span>
+        </div>
+        <ol class="step-list" id="step-list">
+          {% for step_id, label in steps.items() %}
+            <li class="step-row" data-step-id="{{ step_id }}">
+              <span class="step-icon" aria-hidden="true">·</span>
+              <span class="step-label">{{ label }}</span>
+              <span class="step-detail">Waiting</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="result-grid" id="result-grid" aria-label="Measured results">
+        <article class="metric-card">
+          <span>Download</span><strong id="metric-download">—</strong><small>Mbps</small>
+        </article>
+        <article class="metric-card">
+          <span>Upload</span><strong id="metric-upload">—</strong><small>Mbps</small>
+        </article>
+        <article class="metric-card">
+          <span>Latency</span><strong id="metric-latency">—</strong><small>ms</small>
+        </article>
+        <article class="metric-card">
+          <span>Jitter</span><strong id="metric-jitter">—</strong><small>ms</small>
+        </article>
+        <article class="metric-card">
+          <span>Packet loss</span><strong id="metric-loss">—</strong><small>%</small>
+        </article>
+        <article class="metric-card">
+          <span>Default gateway</span><strong class="metric-text" id="metric-gateway">—</strong><small>IPv4</small>
+        </article>
+      </section>
+
+      <section class="learn-card" aria-labelledby="async-title">
+        <p class="eyebrow">BEHIND THE SCENES</p>
+        <h2 id="async-title">Why does the page keep updating?</h2>
+        <p>The browser sends a request to start a test, then the server runs it in a background thread.</p>
+        <p>The page polls a status API, so it can show progress without waiting for one long request.</p>
+        <p>Each update contains the state of a diagnostic step and any result measured so far.</p>
+        <p>When the test finishes, the server saves its result and the page displays the diagnosis.</p>
+      </section>
+
+      <section class="diagnosis-card" aria-labelledby="diagnosis-title">
+        <p class="eyebrow">WHAT THE RESULTS MEAN</p>
+        <h2 id="diagnosis-title">Diagnosis</h2>
+        <div id="diagnosis-list" class="diagnosis-list">
+          <p class="muted">Your findings will appear here when the test completes.</p>
+        </div>
+      </section>
+
+      <div class="page-actions">
+        <a class="secondary-button" href="{{ url_for('home') }}">Run another test</a>
+        <a class="secondary-button" href="{{ url_for('history_page') }}">View history</a>
+      </div>
+      <footer>
+        <span>NetWatch · one test at a time</span>
+        <span>Only test networks you are authorized to use.</span>
+      </footer>
+    </main>
+  </body>
+</html>
