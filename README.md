@@ -99,6 +99,25 @@ The SQLite file is created automatically at `instance/netwatch.sqlite3`.
 Override its location with `NETWATCH_DATABASE_PATH` if needed. No database
 server or separate schema setup is required.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. To deploy it:
+
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect the `bhoomika543/netwach` GitHub repository and deploy the Blueprint.
+3. Render installs the dependencies and starts the app with Gunicorn. Open the
+   service URL when the deployment is healthy.
+
+The free service uses ephemeral storage, so SQLite history can be lost when
+Render restarts or redeploys the app. For persistent history, attach a Render
+disk and set `NETWATCH_DATABASE_PATH` to a database file on its mount path.
+
+NetWatch measures the network of the machine running the service, not the
+visitor's device. On Render, gateway and ping checks may be unavailable or
+blocked; use a local installation when you need to test your own computer's
+network. The app is configured for one Gunicorn worker because its active-test
+lock is process-local.
+
 ## Demo steps
 
 1. Start the server and open `http://127.0.0.1:5000`.
