@@ -53,7 +53,7 @@ class TestManager:
             "error": None,
         }
 
-    def start(self, planned_speed_mbps):
+    def start(self, planned_speed_mbps, test_runner=None, mode="live"):
         """Start a run or return None if the configured slot is already occupied."""
         with self._lock:
             if self._active:
@@ -67,11 +67,12 @@ class TestManager:
                     "test_id": test_id,
                     "state": "running",
                     "progress": 0,
+                    "mode": mode,
                 }
             )
             worker = threading.Thread(
                 target=self._run,
-                args=(test_id, planned_speed_mbps),
+                args=(test_id, planned_speed_mbps, test_runner or self.test_runner, mode),
                 name=f"netwatch-test-{test_id[:8]}",
                 daemon=True,
             )
@@ -109,9 +110,10 @@ class TestManager:
                 finished_steps / len(self._status["steps"]) * 100
             )
 
-    def _run(self, test_id, planned_speed_mbps):
+    def _run(self, test_id, planned_speed_mbps, test_runner, mode):
         try:
-            result = self.test_runner(planned_speed_mbps, self._record_progress)
+            result = test_runner(planned_speed_mbps, self._record_progress)
+            result["mode"] = mode
             save_test_result(self.database_path, test_id, result)
             with self._lock:
                 self._status.update(
@@ -125,6 +127,7 @@ class TestManager:
             logging.exception("NetWatch test %s failed", test_id)
             failure_result = {
                 "planned_speed_mbps": float(planned_speed_mbps),
+                "mode": mode,
                 "errors": {"test": str(exc)},
                 "diagnostics": [
                     {

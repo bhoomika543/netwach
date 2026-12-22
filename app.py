@@ -10,6 +10,7 @@ from flask import Flask, Response, jsonify, redirect, render_template, request, 
 from config import Config
 from database import clear_test_results, initialize_database, list_test_results
 from diagnostics import run_diagnostics
+from simulation import SCENARIOS, run_simulation
 from test_manager import STEP_LABELS, TestManager
 
 
@@ -54,6 +55,7 @@ def create_app(config_overrides=None, test_runner=None):
         test_runner or run_diagnostics,
         application.config["MAX_CONCURRENT_TESTS"],
     )
+    live_runner = test_runner or run_diagnostics
     application.extensions["netwatch_test_manager"] = manager
 
     def home_context(planned_speed="", error=None):
@@ -62,6 +64,7 @@ def create_app(config_overrides=None, test_runner=None):
             "error": error,
             "min_speed": application.config["MIN_PLANNED_SPEED_MBPS"],
             "max_speed": application.config["MAX_PLANNED_SPEED_MBPS"],
+            "scenarios": SCENARIOS,
         }
 
     @application.route("/", methods=["GET", "POST"])
@@ -86,7 +89,28 @@ def create_app(config_overrides=None, test_runner=None):
                 "index.html", **home_context(planned_speed, error)
             ), 400
 
-        test_id = manager.start(float(Decimal(planned_speed)))
+        mode = request.form.get("mode", "live")
+        scenario = request.form.get("scenario", "healthy")
+        if mode not in {"live", "simulation"}:
+            return render_template(
+                "index.html",
+                **home_context(planned_speed, "Choose a valid test mode."),
+            ), 400
+        if scenario not in SCENARIOS:
+            return render_template(
+                "index.html",
+                **home_context(planned_speed, "Choose a valid demo scenario."),
+            ), 400
+        runner = (
+            (lambda speed, progress: run_simulation(speed, progress, scenario))
+            if mode == "simulation"
+            else live_runner
+        )
+        test_id = manager.start(
+            float(Decimal(planned_speed)),
+            test_runner=runner,
+            mode=mode,
+        )
         if test_id is None:
             return render_template(
                 "index.html",
@@ -126,7 +150,22 @@ def create_app(config_overrides=None, test_runner=None):
         if error:
             return jsonify({"error": error}), 400
 
-        test_id = manager.start(float(Decimal(str(planned_speed))))
+        mode = payload.get("mode", "live")
+        scenario = payload.get("scenario", "healthy")
+        if mode not in {"live", "simulation"}:
+            return jsonify({"error": "Choose a valid test mode."}), 400
+        if scenario not in SCENARIOS:
+            return jsonify({"error": "Choose a valid demo scenario."}), 400
+        runner = (
+            (lambda speed, progress: run_simulation(speed, progress, scenario))
+            if mode == "simulation"
+            else live_runner
+        )
+        test_id = manager.start(
+            float(Decimal(str(planned_speed))),
+            test_runner=runner,
+            mode=mode,
+        )
         if test_id is None:
             return jsonify({"error": "A network test is already running."}), 409
         return (

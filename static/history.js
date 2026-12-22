@@ -5,7 +5,9 @@
   const message = document.querySelector("#history-message");
   const rows = document.querySelector("#history-rows");
   const clearButton = document.querySelector("#clear-history");
+  const modeFilter = document.querySelector("#history-mode");
   let charts = [];
+  let savedResults = [];
 
   function formatValue(value, unit = "", digits = 1) {
     return Number.isFinite(value) ? `${value.toFixed(digits)}${unit}` : "—";
@@ -163,7 +165,7 @@
     if (!results.length) {
       const row = document.createElement("tr");
       const cell = makeCell("No test results yet. Run a network check to begin.");
-      cell.colSpan = 6;
+      cell.colSpan = 7;
       cell.className = "empty-row";
       row.append(cell);
       rows.append(row);
@@ -180,6 +182,7 @@
         makeCell(formatValue(result.upload_mbps, " Mbps")),
         makeCell(formatValue(result.latency_ms, " ms")),
         makeCell(formatValue(result.packet_loss_pct, "%")),
+        makeCell(result.results?.mode === "simulation" ? "Demo" : "Live"),
         makeCell(mainFinding),
       );
       rows.append(row);
@@ -320,6 +323,23 @@
     return "";
   }
 
+  function renderHistory() {
+    const mode = modeFilter.value;
+    const filtered = savedResults.filter((result) =>
+      mode === "all" || (result.results?.mode || "live") === mode,
+    );
+    renderTable(filtered);
+    let chartMessage = "";
+    try {
+      chartMessage = renderCharts(filtered);
+    } catch {
+      chartMessage = " Charts could not be drawn; the table is still shown.";
+    }
+    const scope = mode === "all" ? "saved" : mode === "live" ? "live" : "demo";
+    message.textContent =
+      `${filtered.length} ${scope} test(s) shown (${savedResults.length} total).${chartMessage}`;
+  }
+
   async function loadHistory() {
     try {
       const response = await fetch("/api/history", {
@@ -329,25 +349,21 @@
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Could not load history.");
 
-      renderTable(payload.results);
-      let chartMessage = "";
-      try {
-        chartMessage = renderCharts(payload.results);
-      } catch {
-        chartMessage = " Charts could not be drawn; the table is still shown.";
-      }
-      message.textContent = `${payload.results.length} saved test(s) shown.${chartMessage}`;
+      savedResults = payload.results;
+      renderHistory();
     } catch (error) {
       message.textContent = error.message || "Could not load history.";
       rows.replaceChildren();
       const row = document.createElement("tr");
       const cell = makeCell(message.textContent);
-      cell.colSpan = 6;
+      cell.colSpan = 7;
       cell.className = "empty-row";
       row.append(cell);
       rows.append(row);
     }
   }
+
+  modeFilter.addEventListener("change", renderHistory);
 
   clearButton.addEventListener("click", async () => {
     if (!window.confirm("Delete all saved NetWatch test results? This cannot be undone.")) {

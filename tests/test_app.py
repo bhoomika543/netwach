@@ -52,7 +52,7 @@ class AppRouteTests(unittest.TestCase):
     def test_homepage_and_invalid_planned_speeds(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"What is Flask?", response.data)
+        self.assertIn(b"Choose your test", response.data)
 
         for value in ("0", "-2", "10001", "NaN", "not-a-number", ""):
             response = self.client.post("/", data={"planned_speed": value})
@@ -89,6 +89,40 @@ class AppRouteTests(unittest.TestCase):
         worker.join(timeout=2)
         self.assertFalse(worker.is_alive())
         self.assertEqual(self.client.get("/api/test/status").json["state"], "completed")
+
+    def test_demo_simulation_returns_and_saves_labeled_sample_results(self):
+        invalid = self.client.post(
+            "/api/test/start",
+            json={
+                "planned_speed": 100,
+                "mode": "simulation",
+                "scenario": "unknown",
+            },
+        )
+        self.assertEqual(invalid.status_code, 400)
+
+        accepted = self.client.post(
+            "/api/test/start",
+            json={
+                "planned_speed": 100,
+                "mode": "simulation",
+                "scenario": "congested",
+            },
+        )
+        self.assertEqual(accepted.status_code, 202)
+        manager = self.app.extensions["netwatch_test_manager"]
+        manager._thread.join(timeout=3)
+        self.assertFalse(manager._thread.is_alive())
+
+        status = self.client.get("/api/test/status").json
+        self.assertEqual(status["state"], "completed")
+        self.assertEqual(status["mode"], "simulation")
+        self.assertEqual(status["result"]["scenario_label"], "Busy network")
+        self.assertEqual(status["result"]["mode"], "simulation")
+        self.assertEqual(status["progress"], 100)
+
+        history = self.client.get("/api/history").json["results"]
+        self.assertEqual(history[0]["results"]["mode"], "simulation")
 
     def test_state_changing_routes_reject_cross_origin_requests(self):
         response = self.client.post(

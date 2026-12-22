@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <title>NetWatch | Network diagnostics</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='home.js') }}"></script>
   </head>
   <body>
     <main class="page">
@@ -25,8 +26,8 @@
         <p class="eyebrow">SMART INTERNET HEALTH CHECK</p>
         <h1 id="page-title">Understand your<br><span>connection.</span></h1>
         <p class="intro">
-          Check your local router, DNS, latency, packet loss, and internet
-          throughput. NetWatch turns the measurements into practical suggestions.
+          Explore your connection with a live network test or a guided simulation
+          that shows how common network problems affect performance.
         </p>
       </section>
 
@@ -34,13 +35,13 @@
         <div class="card-heading">
           <div>
             <p class="eyebrow">NETWORK DIAGNOSTICS</p>
-            <h2 id="test-title">Run a network check</h2>
+            <h2 id="test-title">Choose your test</h2>
           </div>
           <span class="status-dot" aria-label="Ready"></span>
         </div>
         <p class="card-copy">
-          Enter the speed advertised by your plan. The test takes a short
-          measurement from this device and saves the result in local history.
+          Start a real check on this computer, or use sample data to explore
+          network conditions without sending any test traffic.
         </p>
 
         {% if error %}
@@ -48,6 +49,24 @@
         {% endif %}
 
         <form method="post" action="{{ url_for('home') }}">
+          <fieldset class="mode-picker">
+            <legend>Test mode</legend>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="live" checked>
+              <span class="mode-option-copy">
+                <strong>Live test</strong>
+                <small>Measures this computer’s network</small>
+              </span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="simulation">
+              <span class="mode-option-copy">
+                <strong>Demo simulation</strong>
+                <small>Safe sample results, no network probes</small>
+              </span>
+            </label>
+          </fieldset>
+
           <label for="planned-speed">Your planned speed</label>
           <div class="input-row">
             <input
@@ -64,42 +83,42 @@
             >
             <span class="unit">Mbps</span>
           </div>
-          <p class="field-help">Allowed range: {{ min_speed }}–{{ max_speed }} Mbps</p>
-          <button type="submit">Start test <span aria-hidden="true">→</span></button>
+          <p class="field-help">Use the speed listed in your internet plan.</p>
+          <div class="scenario-control" id="scenario-control" hidden>
+            <label for="scenario">Choose a scenario</label>
+            <select id="scenario" name="scenario">
+              {% for scenario_id, scenario in scenarios.items() %}
+                <option value="{{ scenario_id }}" data-description="{{ scenario.description }}">{{ scenario.label }}</option>
+              {% endfor %}
+            </select>
+            <p class="field-help" id="scenario-description">Simulated values are examples, clearly marked in results.</p>
+          </div>
+          <button type="submit" class="primary-button">Start test <span aria-hidden="true">→</span></button>
         </form>
       </section>
 
-      <section class="learn-card" aria-labelledby="flask-title">
-        <p class="eyebrow">THE WEB, SIMPLY</p>
-        <h2 id="flask-title">What is Flask?</h2>
-        <p>Flask is a lightweight framework for building web applications with Python.</p>
-        <p>A web application receives requests from a browser and sends back responses.</p>
-        <p>Flask connects NetWatch’s pages and API routes to its Python network checks.</p>
-        <p>HTML, CSS, and JavaScript make the results clear and interactive in your browser.</p>
+      <section class="feature-strip" aria-label="What NetWatch measures">
+        <article><span aria-hidden="true">↗</span><strong>Speed</strong><small>Download &amp; upload</small></article>
+        <article><span aria-hidden="true">◷</span><strong>Responsiveness</strong><small>Latency &amp; jitter</small></article>
+        <article><span aria-hidden="true">⌁</span><strong>Reliability</strong><small>DNS &amp; packet loss</small></article>
       </section>
 
-      <section class="concept-grid" aria-label="Network concepts">
+      <section class="concept-grid" aria-label="About the measurements">
         <article class="concept-card">
-          <p class="eyebrow">ROUTING + DNS</p>
-          <h2>How does a request find its way?</h2>
-          <p>A router forwards packets between your local network and other networks.</p>
-          <p>The default gateway is the next hop used when a destination is outside your LAN.</p>
-          <p>DNS translates a readable name, such as google.com, into an IP address.</p>
-          <p>NetWatch checks the gateway route and tries to resolve a DNS name.</p>
+          <p class="eyebrow">LIVE TEST</p>
+          <h2>Real measurements from this device</h2>
+          <p>Checks the default gateway, DNS resolution, latency, jitter, packet loss, and throughput. Speed tests send a small, bounded amount of data to Cloudflare.</p>
         </article>
         <article class="concept-card">
-          <p class="eyebrow">BANDWIDTH + SPEED</p>
-          <h2>What does a speed test measure?</h2>
-          <p>Bandwidth is the amount of data a connection can transfer over time.</p>
-          <p>NetWatch measures bytes transferred and divides by the elapsed time.</p>
-          <p>Download and upload are measured separately against Cloudflare’s test endpoint.</p>
-          <p>Latency is response time; jitter describes how much that time varies.</p>
+          <p class="eyebrow">DEMO SIMULATION</p>
+          <h2>Learn with realistic scenarios</h2>
+          <p>Explore a healthy connection, congestion, unstable Wi-Fi, or DNS trouble. Simulated readings are examples—not measurements from your network.</p>
         </article>
       </section>
 
       <footer>
         <span>NETWATCH · COMPUTER NETWORKS MINI PROJECT</span>
-        <span>Results are estimates and can vary with network load.</span>
+        <span>Live tests run from the computer hosting NetWatch.</span>
       </footer>
     </main>
   </body>

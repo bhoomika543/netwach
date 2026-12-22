@@ -91,7 +91,11 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000> in a browser. The development server binds to
+Open <http://127.0.0.1:5000> in a browser. Choose **Live test** to check the
+network of the machine running NetWatch, or **Demo simulation** to explore
+realistic sample scenarios without making network probes. Demo readings are
+synthetic, labeled as simulations, and saved in history separately from live
+measurements. The development server binds to
 localhost and is intended for a classroom demonstration, not production
 hosting. Stop it with `Ctrl+C`.
 
@@ -157,6 +161,8 @@ curl http://127.0.0.1:5000/api/history
 
 The start endpoint accepts either JSON or standard form data. The homepage uses
 the form route and redirects to the live progress page after a successful start.
+To start a simulation through the API, include `"mode": "simulation"` and an
+optional `"scenario"` of `"healthy"`, `"congested"`, `"unstable"`, or `"dns"`.
 
 ## How measurements work
 

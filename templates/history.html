@@ -33,9 +33,19 @@
 
       <section class="history-toolbar" aria-label="History actions">
         <p class="field-help" id="history-message" role="status">Loading saved tests…</p>
-        <div class="toolbar-actions">
-          <a class="secondary-button" href="{{ url_for('export_history_api') }}">Export CSV</a>
-          <button class="danger-button" id="clear-history" type="button">Clear history</button>
+        <div class="history-controls">
+          <label class="history-filter" for="history-mode">
+            Show
+            <select id="history-mode">
+              <option value="all">All tests</option>
+              <option value="live">Live tests</option>
+              <option value="simulation">Demo simulations</option>
+            </select>
+          </label>
+          <div class="toolbar-actions">
+            <a class="secondary-button" href="{{ url_for('export_history_api') }}">Export CSV</a>
+            <button class="danger-button" id="clear-history" type="button">Clear history</button>
+          </div>
         </div>
       </section>
 
@@ -67,11 +77,12 @@
                 <th scope="col">Upload</th>
                 <th scope="col">Latency</th>
                 <th scope="col">Loss</th>
+                <th scope="col">Test type</th>
                 <th scope="col">Main finding</th>
               </tr>
             </thead>
             <tbody id="history-rows">
-              <tr><td colspan="6" class="empty-row">Loading history…</td></tr>
+              <tr><td colspan="7" class="empty-row">Loading history…</td></tr>
             </tbody>
           </table>
         </div>

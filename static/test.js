@@ -7,6 +7,7 @@
   const progressLabel = document.querySelector("#progress-label");
   const progressTrack = document.querySelector("#progress-track");
   const summary = document.querySelector("#test-summary");
+  const modeBadge = document.querySelector("#test-mode");
   let polling = true;
 
   function displayNumber(value, digits = 1) {
@@ -95,9 +96,19 @@
       progressTrack.setAttribute("aria-valuenow", String(progress));
       updateSteps(status.steps);
       updateResults(status.result);
+      if (status.mode || status.result?.mode) {
+        const mode = status.mode || status.result.mode;
+        modeBadge.hidden = false;
+        modeBadge.textContent = mode === "simulation"
+          ? `DEMO SIMULATION · ${status.result?.scenario_label || "sample data"}`
+          : "LIVE MEASUREMENTS · this server’s network";
+        modeBadge.dataset.mode = mode;
+      }
 
       if (status.state === "completed") {
-        summary.textContent = "Network check complete. Your results are saved in history.";
+        summary.textContent = status.mode === "simulation"
+          ? "Simulation complete. These sample results are saved in history."
+          : "Network check complete. Your results are saved in history.";
         polling = false;
         return;
       }
